@@ -1,0 +1,342 @@
+﻿@model IEnumerable<CUSO_FinalProject.Models.Member>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="settings-header d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h3 class="fw-bold mb-1">Manage Users</h3>
+            <div class="text-muted">Manage all users in the system.</div>
+        </div>
+    </div>
+
+    <!-- Success / Error Alerts (TempData) -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Modern Table Card -->
+    <div class="card shadow-sm rounded-4 border-0">
+        <!-- Table Header with Search and Actions -->
+        <div class="card-header bg-white border-0 py-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0 bg-light border-secondary" placeholder="Search users..." id="userSearch">
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="btn-group" role="group">
+                        <div class="btn-group">
+                            <button class="btn btn-outline-secondary rounded-pill dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="bi bi-chevron-down me-1"></i>Actions
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-download me-2"></i>Export Users</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-upload me-2"></i>Import Users</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Content -->
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 rounded-4" id="usersTable" style="border-radius: 1rem; overflow: hidden;">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">FULL NAME</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">EMAIL</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">MEMBERSHIP</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-5 px-4">
+                                    <i class="bi bi-people fs-1 text-muted"></i>
+                                    <div class="mt-2">No users found.</div>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var user in Model)
+                            {
+                                <tr class="user-row">
+                                    <td class="py-4 px-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; font-size: 0.9rem; font-weight: 600;">
+                                                @(user.FirstName?.Substring(0, 1) ?? "?")
+                                            </div>
+                                            <div>
+                                                <div class="fw-semibold">@user.FullName</div>
+                                                <div class="text-muted small">@user.Email</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="text-muted">@user.Email</div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        @{ var statusMap = ViewBag.MemberPaymentStatus as System.Collections.Generic.Dictionary<int, string>; }
+                                        @{ var status = statusMap != null && statusMap.ContainsKey(user.Id) ? (string)statusMap[user.Id] : "-"; }
+                                        <span class="badge @(status=="Paid"?"bg-success": status=="Pending"?"bg-warning text-dark": status=="Failed"?"bg-danger":"bg-secondary")">@status</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        @if (user.IsEmailVerified)
+                                        {
+                                            <span class="badge bg-success">Verified</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Unverified</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Table Footer with Pagination -->
+        @{ var current = (int)(ViewBag.CurrentPage ?? 1); var pages = (int)(ViewBag.TotalPages ?? 1); var total = (int)(ViewBag.TotalCount ?? 0); }
+        @if (pages > 1)
+        {
+            <div class="card-footer bg-white border-0 py-3">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Showing @((current - 1) * 7 + 1)-@(Math.Min(current * 7, total)) of @total
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <nav aria-label="Users pagination">
+                            <ul class="pagination justify-content-end mb-0">
+                                <li class="page-item @(current == 1 ? "disabled" : "")">
+                                    <a class="page-link border-0 rounded-pill me-1" href="@Url.Action("ManageUsers", new { page = current - 1 })">
+                                        <i class="bi bi-chevron-left"></i>
+                                    </a>
+                                </li>
+                                @for (int p = Math.Max(1, current - 2); p <= Math.Min(pages, current + 2); p++)
+                                {
+                                    <li class="page-item @(p == current ? "active" : "")">
+                                        <a class="page-link border-0 rounded-pill mx-1 @(p==current?"bg-dark text-white":"bg-light text-dark")" href="@Url.Action("ManageUsers", new { page = p })">@p</a>
+                                    </li>
+                                }
+                                @if (pages > current + 2)
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link border-0 rounded-pill mx-1 bg-light text-dark">...</span>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link border-0 rounded-pill mx-1 bg-light text-dark" href="@Url.Action("ManageUsers", new { page = pages })">@pages</a>
+                                    </li>
+                                }
+                                <li class="page-item @(current == pages ? "disabled" : "")">
+                                    <a class="page-link border-0 rounded-pill ms-1" href="@Url.Action("ManageUsers", new { page = current + 1 })">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Add User Modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="addUserModalLabel">Add New User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form asp-action="AddUser" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="FirstName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="LastName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="Email" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Role</label>
+                        <select name="Role" class="form-select" required>
+                            <option>Member</option>
+                            <option>Trainer</option>
+                            <option>Admin</option>
+                        </select>
+                    </div>
+                    <!-- No Status in Members schema -->
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success rounded-pill">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit User Modal (single modal used for all rows) -->
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="editUserModalLabel">Edit User</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form asp-action="EditUser" method="post">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <input type="hidden" id="editUserId" name="Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" id="editFirstName" name="FirstName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" id="editLastName" name="LastName" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="editEmail" name="Email" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Role</label>
+                        <select id="editRole" name="Role" class="form-select" required>
+                            <option>Member</option>
+                            <option>Trainer</option>
+                            <option>Admin</option>
+                        </select>
+                    </div>
+
+                    <!-- No Status in Members schema -->
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success rounded-pill">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Archive Confirmation Modal -->
+<div class="modal fade" id="archiveModal" tabindex="-1" aria-labelledby="archiveModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content rounded-4 shadow-lg">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="archiveModalLabel">Confirm Archive</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form method="post" asp-action="ArchiveUser">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    Are you sure you want to archive <strong id="archiveUserName"></strong>?
+                    <input type="hidden" id="archiveUserId" name="id" />
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger rounded-pill">Yes, Archive</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Search functionality
+        document.getElementById('userSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('.user-row');
+            
+            rows.forEach(function(row) {
+                const fullName = row.querySelector('td:first-child .fw-semibold').textContent.toLowerCase();
+                const email = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                
+                if (fullName.includes(searchTerm) || email.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // auto-hide alerts after 3.5s
+        setTimeout(function () {
+            var alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function (a) {
+                // fade out then remove
+                a.classList.remove('show');
+                a.classList.add('hide');
+            });
+        }, 3500);
+
+        // Populate Edit Modal when shown
+        var editModal = document.getElementById('editUserModal');
+        editModal.addEventListener('show.bs.modal', function (event) {
+            var btn = event.relatedTarget;
+            document.getElementById('editUserId').value = btn.getAttribute('data-userid') || '';
+            var full = (btn.getAttribute('data-fullname') || '').trim();
+            var parts = full.split(' ');
+            document.getElementById('editFirstName').value = parts.shift() || '';
+            document.getElementById('editLastName').value = parts.join(' ') || '';
+            document.getElementById('editEmail').value = btn.getAttribute('data-email') || '';
+            document.getElementById('editRole').value = btn.getAttribute('data-role') || 'Member';
+            // no status field in Members
+        });
+
+        // Populate Archive Modal when shown
+        var archiveModal = document.getElementById('archiveModal');
+        archiveModal.addEventListener('show.bs.modal', function (event) {
+            var btn = event.relatedTarget;
+            document.getElementById('archiveUserId').value = btn.getAttribute('data-userid') || '';
+            document.getElementById('archiveUserName').innerText = btn.getAttribute('data-username') || '';
+        });
+    </script>
+}

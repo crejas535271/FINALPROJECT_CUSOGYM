@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Member Login";
+}
+
+<div class="container mt-5" style="max-width:400px;">
+    <h2>Member Login</h2>
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    <form method="post">
+        <input type="email" name="email" class="form-control mb-3" placeholder="Email" required />
+        <input type="password" name="password" class="form-control mb-3" placeholder="Password" required />
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+</div>

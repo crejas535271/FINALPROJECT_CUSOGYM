@@ -1,0 +1,247 @@
+@using CUSO_FinalProject.Data
+@using CUSO_FinalProject.Models
+@inject ApplicationDbContext Db
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Membership";
+}
+
+<style>
+    .pricing-hero{background:linear-gradient(180deg,#f7f7f7, #ffffff); border-radius:18px; padding:28px 20px; text-align:center;}
+    .pricing-toggle{display:inline-flex; background:#eee; border-radius:999px; padding:4px;}
+    .pricing-toggle button{border:0; background:transparent; padding:8px 18px; border-radius:999px; font-weight:600; color:#555;}
+    .pricing-toggle button.active{background:#000; color:#fff;}
+    .plan-card{border:0; box-shadow:0 12px 32px rgba(0,0,0,.08); border-radius:16px;}
+    .plan-card .badge{background:#000;}
+    .plan-price{font-size:2.2rem; font-weight:800;}
+    .plan-cta{border-radius:999px;}
+    .plan-custom{background:linear-gradient(180deg,#f2f2f2,#ffffff);}    
+
+    /* Membership summary */
+    .membership-card{border:1px solid #eee; border-radius:18px; padding:22px; box-shadow:0 8px 24px rgba(0,0,0,.06); background:#fff; position:relative;}
+    .membership-card__header{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;}
+    .membership-badge{background:#111; color:#fff; border-radius:999px; padding:6px 12px; font-weight:600; font-size:.9rem;}
+    .status-chip{display:inline-flex; align-items:center; gap:8px; background:#e8f3ee; color:#136c3a; border-radius:999px; padding:6px 12px; font-weight:600; font-size:.85rem;}
+    .info-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:10px;}
+    .info-tile{background:#fafafa; border:1px solid #efefef; border-radius:12px; padding:12px;}
+    .info-label{color:#888; font-size:.85rem; margin-bottom:4px;}
+    .info-value{font-weight:700;}
+    .meter{height:10px; background:#f0f0f0; border-radius:999px; overflow:hidden; margin-top:12px;}
+    .meter > span{display:block; height:100%; background:#111; width:0; transition:width .4s ease;}
+    .ref-note{margin-top:10px; color:#888; font-size:.9rem;}
+
+    /* Trainers */
+    .trainers-wrap{margin-top:24px;}
+    .trainer-card{border:1px solid #efefef; border-radius:18px; background:#fff; box-shadow:0 8px 30px rgba(0,0,0,.06); overflow:hidden; position:relative;}
+    .profile-cover{height:110px; background:linear-gradient(135deg,#dbe4ff,#f8f9fa);}    
+    .profile-avatar{width:100px; height:100px; border-radius:50%; background:#111; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.4rem; position:absolute; left:50%; transform:translateX(-50%); top:60px; border:4px solid #fff; box-shadow:0 8px 20px rgba(0,0,0,.12);}    
+    .profile-body{padding:58px 16px 16px; text-align:center;}
+    .trainer-name{font-weight:800; font-size:1.05rem; margin-bottom:4px;}
+    .trainer-spec{color:#5c6770; font-size:.92rem; margin-bottom:10px;}
+    .profile-stats{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 6px; border-top:1px solid #f0f0f0; border-bottom:1px solid #f0f0f0; margin:8px 0 12px;}
+    .stat{flex:1;}
+    .stat .icon{display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:8px; background:#f3f3f3; color:#111; margin-bottom:6px;}
+    .stat .num{font-weight:800;}
+    .pill{background:#f3f3f3; border:1px solid #ebebeb; border-radius:999px; padding:4px 10px; font-size:.85rem; color:#555;}
+
+    /* Map section */
+    .map-section{margin-top:28px;}
+    .map-card{border:1px solid #eee; border-radius:18px; overflow:hidden; box-shadow:0 8px 26px rgba(0,0,0,.06); background:#fff;}
+    .map-header{display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid #f0f0f0;}
+    .map-title{margin:0; font-weight:800;}
+    .ratio-16x9{position:relative; width:100%; padding-top:40%;}
+    .ratio-16x9 iframe{position:absolute; top:0; left:0; width:100%; height:100%; border:0;}
+</style>
+
+<div class="container py-5">
+    @{
+        var memberId = Context.Session.GetInt32("MemberId");
+        Billing? active = null;
+        if (memberId != null)
+        {
+            active = Db.Billings
+                .Where(b => b.MemberId == memberId.Value && b.PaymentStatus == "Paid")
+                .OrderByDescending(b => b.PaidAtUtc ?? b.CreatedAtUtc)
+                .FirstOrDefault();
+        }
+        var trainers = Db.Trainers.Where(t => t.Status == "Active").OrderBy(t => t.FullName).Take(6).ToList();
+    }
+
+    @if (active != null)
+    {
+        var totalDays = (active.PeriodEnd.Date - active.PeriodStart.Date).TotalDays;
+        if (totalDays < 1) { totalDays = 1; }
+        var leftDays = (active.PeriodEnd - DateTime.UtcNow).TotalDays;
+        var pct = Math.Max(0, Math.Min(100, (int)Math.Round(((totalDays - leftDays) / totalDays) * 100)));
+        <div class="membership-card mb-4">
+            <div class="membership-card__header">
+                <h5 class="mb-0">Your Membership</h5>
+                <span class="membership-badge">@active.PlanName</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-tile">
+                    <div class="info-label">Status</div>
+                    <div class="info-value"><span class="status-chip"><i class="bi bi-check2-circle"></i> Active</span></div>
+                </div>
+                <div class="info-tile">
+                    <div class="info-label">Period</div>
+                    <div class="info-value">@active.PeriodStart.ToLocalTime().ToString("MMM dd, yyyy") – @active.PeriodEnd.ToLocalTime().ToString("MMM dd, yyyy")</div>
+                    <div class="meter"><span style="width:@pct%"></span></div>
+                </div>
+                <div class="info-tile">
+                    <div class="info-label">Days left</div>
+                    <div class="info-value">@(Math.Max(0, (int)Math.Ceiling(leftDays))) days</div>
+                </div>
+            </div>
+            <div class="ref-note">Ref: @active.ReferenceNumber • Paid @((active.PaidAtUtc ?? active.CreatedAtUtc).ToLocalTime().ToString("MMM dd, yyyy h:mm tt"))</div>
+        </div>
+
+        <div class="trainers-wrap">
+            <h5 class="fw-bold mb-3">Available Trainers</h5>
+            @if (trainers.Any())
+            {
+                <div class="row g-3">
+                    @foreach (var t in trainers)
+                    {
+                        var initials = string.Join("", (t.FullName ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(n => n[0])).ToUpperInvariant();
+                        <div class="col-sm-6 col-lg-4">
+                            <div class="trainer-card h-100">
+                                <div class="profile-cover"></div>
+                                <div class="profile-avatar">@initials</div>
+                                <div class="profile-body">
+                                    <div class="trainer-name">@t.FullName</div>
+                                    <div class="trainer-spec">@(string.IsNullOrWhiteSpace(t.Specialization) ? "Freelance Trainer" : t.Specialization)</div>
+                                    <div class="trainer-meta">
+                                        <span class="pill"><i class="bi bi-envelope"></i> @t.Email</span>
+                                        <span class="pill"><i class="bi bi-calendar3"></i> Since @t.CreatedAt.ToLocalTime().ToString("yyyy")</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-muted">No trainers available at the moment.</div>
+            }
+        </div>
+
+        <div class="map-section">
+            <div class="map-card">
+                <div class="map-header">
+                    <h5 class="map-title">Go Gym Now</h5>
+                    <span class="pill"><i class="bi bi-geo-alt"></i> 3H8W+7HQ, New, Matina Pangi Rd Davao City</span>
+                </div>
+                <div class="ratio-16x9">
+                    <iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=3H8W%2B7HQ%2C%20New%2C%20Matina%20Pangi%20Rd%20Davao%20City&output=embed"></iframe>
+                </div>
+            </div>
+        </div>
+    }
+    @if (active == null || active.PeriodEnd <= DateTime.UtcNow)
+    {
+        <div class="pricing-hero mb-4">
+            <h2 class="fw-bold">Choose your right plan!</h2>
+            <div class="text-muted mb-3">Select from best plans. Need more or less? Customize your subscription for a seamless fit.</div>
+            <div class="pricing-toggle" id="priceToggle">
+                <button type="button" class="active" data-mode="monthly">Monthly</button>
+                <button type="button" data-mode="quarterly">Quarterly (save 10%)</button>
+            </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+            <div class="card plan-card h-100">
+                <div class="card-body p-4">
+                    <span class="badge text-white mb-2">Basic</span>
+                    <p class="text-muted">Ideal to get started with access to essential amenities.</p>
+                    <div class="plan-price" data-monthly="799" data-quarterly="2157">₱799<span class="fs-6 text-muted">/mo</span></div>
+                    <hr/>
+                    <ul class="text-muted mb-3">
+                        <li>Gym floor access</li>
+                        <li>Locker & showers</li>
+                        <li>1 guest pass / month</li>
+                    </ul>
+                    @{ var isLoggedIn = Context.Session.GetInt32("MemberId") != null || Context.Session.GetInt32("AdminId") != null; }
+                    @if (isLoggedIn)
+                    {
+                        <a class="btn btn-dark plan-cta" href="/Home/Billing?plan=Basic">Get started</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-dark plan-cta" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Home/Membership">Get started</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card plan-card h-100 border-2">
+                <div class="card-body p-4">
+                    <span class="badge text-white mb-2">Standard</span>
+                    <p class="text-muted">Great for consistency with unlimited classes and assessment.</p>
+                    <div class="plan-price" data-monthly="1299" data-quarterly="3507">₱1,299<span class="fs-6 text-muted">/mo</span></div>
+                    <hr/>
+                    <ul class="text-muted mb-3">
+                        <li>Everything in Basic</li>
+                        <li>Unlimited classes</li>
+                        <li>1 PT assessment</li>
+                    </ul>
+                    @if (isLoggedIn)
+                    {
+                        <a class="btn btn-dark plan-cta" href="/Home/Billing?plan=Standard">Get started</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-dark plan-cta" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Home/Membership">Get started</a>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card plan-card plan-custom h-100">
+                <div class="card-body p-4">
+                    <span class="badge text-white mb-2">Premium</span>
+                    <p class="text-muted">For elevated results with sessions and priority support.</p>
+                    <div class="plan-price" data-monthly="1999" data-quarterly="5397">₱1,999<span class="fs-6 text-muted">/mo</span></div>
+                    <hr/>
+                    <ul class="text-muted mb-3">
+                        <li>Everything in Standard</li>
+                        <li>4 PT sessions / month</li>
+                        <li>Priority support</li>
+                    </ul>
+                    @if (isLoggedIn)
+                    {
+                        <a class="btn btn-dark plan-cta" href="/Home/Billing?plan=Premium">Get started</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-dark plan-cta" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Home/Membership">Get started</a>
+                    }
+                </div>
+            </div>
+        </div>
+        </div>
+    }
+</div>
+
+<script>
+    (function(){
+        const toggle = document.getElementById('priceToggle');
+        if(!toggle) return;
+        toggle.addEventListener('click', (e)=>{
+            const btn = e.target.closest('button');
+            if(!btn) return;
+            toggle.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+            const mode = btn.dataset.mode; // 'monthly' or 'quarterly'
+            document.querySelectorAll('.plan-price').forEach(el=>{
+                const val = el.getAttribute('data-' + mode);
+                if(!val) return;
+                el.innerHTML = '₱' + Number(val).toLocaleString() + '<span class="fs-6 text-muted">/mo</span>';
+            });
+        });
+    })();
+ </script>
+
+

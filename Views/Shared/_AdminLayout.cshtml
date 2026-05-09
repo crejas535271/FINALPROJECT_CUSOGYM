@@ -1,0 +1,194 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    string IsActive(string ctrl, string act = null) =>
+        (currentController == ctrl && (act == null || currentAction == act)) ? "active" : "";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Dashboard</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <style>
+        .nav-link {
+            color: #333;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+            .nav-link .bi {
+                margin-right: 8px;
+            }
+
+            .nav-link:hover {
+                background-color: #000;
+                color: #fff !important;
+            }
+
+            .nav-link.active {
+                background-color: #000;
+                color: #fff !important;
+                font-weight: 600;
+            }
+
+        /* Search bar focus/hover styling */
+        .form-control:focus {
+            border-color: #6c757d !important;
+            box-shadow: 0 0 0 0.2rem rgba(108, 117, 125, 0.25) !important;
+        }
+        
+        .input-group-text {
+            border-color: #6c757d;
+        }
+        
+        .input-group .form-control:focus + .input-group-text {
+            border-color: #6c757d;
+        }
+
+        .main-area {
+            min-height: 100vh;
+            background: #f8f9fa;
+            margin-left: 280px; /* keep space for fixed sidebar */
+            width: calc(100% - 280px);
+        }
+        aside.admin-sidebar { width: 280px; position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; }
+        /* Logout button at bottom should look like other links, on white bg, no borders */
+        button.nav-link {
+            background-color: #fff;
+            border: 0;
+            box-shadow: none;
+            display: block;
+            width: 100%;
+            text-align: left;
+        }
+        /* Typography tweaks */
+        .admin-subtitle { font-weight: 700; font-size: 1rem; color:#555; }
+        .header-club { font-weight: 6 00; font-size: 1.05rem; color:#6c757d; }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="d-flex">
+        <!-- Sidebar -->
+        <aside class="bg-white border-end p-3 admin-sidebar d-flex flex-column" style="min-height:100vh;">
+            <div class="text-center mb-4">
+                <img src="~/images/cuso-logo.png" alt="Logo" style="width:70px; height:70px; border-radius:12px;" />
+                <h5 class="mt-2 fw-bold">CUSO GYM</h5>
+                <div class="admin-subtitle">Admin Panel</div>
+            </div>
+
+            <nav class="nav flex-column">
+                <a class="nav-link @IsActive("Admin","Index")" asp-controller="Admin" asp-action="Index">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a>
+                <a class="nav-link @IsActive("Admin","ManageUsers")" asp-controller="Admin" asp-action="ManageUsers">
+                    <i class="bi bi-people"></i> Manage Users
+                </a>
+                <!-- Removed Permissions and Manage Branches -->
+                <a class="nav-link @IsActive("Admin","TrainerModule")" asp-controller="Admin" asp-action="TrainerModule">
+                    <i class="bi bi-person-badge"></i> Trainer Module
+                </a>
+                
+                <a class="nav-link @IsActive("AdminSales","Index")" asp-controller="AdminSales" asp-action="Index">
+                    <i class="bi bi-bar-chart"></i> Sales Management
+                </a>
+                
+                <a class="nav-link @IsActive("AdminReports","Index")" asp-controller="AdminReports" asp-action="Index">
+                    <i class="bi bi-graph-up"></i> Reports
+                </a>
+                <a class="nav-link @IsActive("AdminSettings","Index")" asp-controller="AdminSettings" asp-action="Index">
+                    <i class="bi bi-gear"></i> Settings
+                </a>
+            </nav>
+
+            <!-- Logout link pinned to bottom, styled same as others -->
+            <div class="mt-auto pt-3">
+                <form asp-controller="Account" asp-action="Logout" method="post" onsubmit="return confirmSignOut();">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="nav-link text-start w-100">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main area -->
+        <div class="flex-grow-1 main-area">
+            <!-- Top header -->
+            <header class="bg-white shadow-sm p-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0 fw-bold">@ViewData["Title"]</h5>
+                    <div class="header-club">CUSO Gym Fitness Club</div>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-dark rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#announcementModal">
+                        <i class="bi bi-megaphone me-2"></i>Announcement
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page content -->
+            <main role="main" class="p-4">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div class="modal fade" id="announcementModal" tabindex="-1" aria-labelledby="announcementModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="announcementModalLabel">
+                        <i class="bi bi-megaphone me-2"></i>Create Announcement
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="announcementForm" method="post" action="/Admin/CreateAnnouncement">
+                    @Html.AntiForgeryToken()
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="announcementTitle" class="form-label fw-semibold">Title</label>
+                            <input type="text" class="form-control" id="announcementTitle" name="Title" required maxlength="200" placeholder="Enter announcement title...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="announcementMessage" class="form-label fw-semibold">Message</label>
+                            <textarea class="form-control" id="announcementMessage" name="Message" rows="4" required placeholder="Enter your announcement message..."></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="announcementExpiry" class="form-label fw-semibold">Expires At (Optional)</label>
+                                <input type="datetime-local" class="form-control" id="announcementExpiry" name="ExpiresAt">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-dark">
+                            <i class="bi bi-send me-2"></i>Send Announcement
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ Sign Out confirmation script -->
+    <script>
+        function confirmSignOut() {
+            return confirm("Are you sure you want to sign out?");
+        }
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

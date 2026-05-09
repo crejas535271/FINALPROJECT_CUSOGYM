@@ -1,0 +1,172 @@
+@model IEnumerable<CUSO_FinalProject.Models.PaymentRowViewModel>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Sales Management";
+}
+
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="settings-header d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h3 class="fw-bold mb-1">Sales Management</h3>
+            <div class="text-muted">Manage all sales in the system.</div>
+        </div>
+    </div>
+
+    <!-- Payment Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-white rounded-4 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h3 class="fw-bold text-primary">@Model.Count()</h3>
+                    <p class="text-muted mb-0">Payments</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-white rounded-4 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h3 class="fw-bold text-success">@Model.Count(p => p.Payment.PaymentStatus == "Paid")</h3>
+                    <p class="text-muted mb-0">Paid</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-white rounded-4 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h3 class="fw-bold text-warning">@Model.Count(p => p.Payment.PaymentStatus == "Pending")</h3>
+                    <p class="text-muted mb-0">Pending</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-white rounded-4 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h3 class="fw-bold text-success">₱@Model.Where(p => p.Payment.PaymentStatus == "Paid").Sum(p => p.Payment.Amount + p.Payment.ConvenienceFee).ToString("N2")</h3>
+                    <p class="text-muted mb-0">Total Collected</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Table Card -->
+    <div class="card shadow-sm rounded-4 border-0">
+        <!-- Table Header with Search and Actions -->
+        <div class="card-header bg-white border-0 py-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0 bg-light" placeholder="Search payments..." id="paymentSearch">
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="btn-group" role="group">
+                        <div class="btn-group">
+                            <button class="btn btn-outline-secondary rounded-pill dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="bi bi-chevron-down me-1"></i>Actions
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-download me-2"></i>Export Payments</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-upload me-2"></i>Import Payments</a></li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-outline-secondary rounded-pill">
+                            <i class="bi bi-funnel me-1"></i>Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Content -->
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 rounded-4" id="paymentsTable" style="border-radius: 1rem; overflow: hidden;">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">REFERENCE</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">MEMBER</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">PLAN</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">AMOUNT</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">STATUS</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">RECEIPT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-5 px-4">
+                                    <i class="bi bi-credit-card fs-1 text-muted"></i>
+                                    <div class="mt-2">No payments found.</div>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var payment in Model)
+                            {
+                                <tr class="payment-row">
+                                    <td class="py-4 px-4">
+                                        <div class="fw-semibold">@payment.Payment.ReferenceNumber</div>
+                                        <div class="text-muted small">@payment.Payment.CreatedAtUtc.ToLocalTime().ToString("MMM dd, yyyy")</div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; font-size: 0.9rem; font-weight: 600;">
+                                                @(payment.MemberName?.Substring(0, 1) ?? "?")
+                                            </div>
+                                            <div>
+                                                <div class="fw-semibold">@payment.MemberName</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="badge bg-light text-dark border">@payment.Payment.PlanName</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="fw-bold">₱@((payment.Payment.Amount + payment.Payment.ConvenienceFee).ToString("N2"))</div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="badge @(payment.Payment.PaymentStatus == "Paid" ? "bg-success" : payment.Payment.PaymentStatus == "Pending" ? "bg-warning text-dark" : "bg-danger")">@payment.Payment.PaymentStatus</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <button class="btn btn-outline-primary btn-sm rounded-pill">
+                                            <i class="bi bi-eye me-1"></i>View
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Search functionality
+        document.getElementById('paymentSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('.payment-row');
+            
+            rows.forEach(function(row) {
+                const reference = row.querySelector('td:first-child .fw-semibold').textContent.toLowerCase();
+                const member = row.querySelector('td:nth-child(2) .fw-semibold').textContent.toLowerCase();
+                const plan = row.querySelector('td:nth-child(3) .badge').textContent.toLowerCase();
+                const status = row.querySelector('td:nth-child(5) .badge').textContent.toLowerCase();
+                
+                if (reference.includes(searchTerm) || member.includes(searchTerm) || plan.includes(searchTerm) || status.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+}

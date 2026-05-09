@@ -1,0 +1,33 @@
+@model IEnumerable<CUSO_FinalProject.Models.Contact>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Contacts";
+}
+
+<div class="p-4 bg-light">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold mb-0">Contacts</h3>
+        <form method="get" class="d-flex" style="gap:8px;">
+            <input name="q" class="form-control" placeholder="Search name, email, phone" value="@Context.Request.Query["q"]" />
+            <button class="btn btn-dark rounded-pill">Search</button>
+        </form>
+    </div>
+
+    <table class="table table-hover bg-white shadow-sm rounded-4">
+        <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Owner</th><th>Created</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.Email</td>
+                <td>@c.Phone</td>
+                <td>@c.MemberId</td>
+                <td>@c.CreatedAt.ToLocalTime().ToString("g")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+

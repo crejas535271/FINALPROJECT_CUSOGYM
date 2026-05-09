@@ -1,0 +1,420 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Payment Confirmation";
+}
+
+<style>
+    .confirmation-hero {
+        background: #000000;
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+    }
+    
+    .confirmation-hero h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: white;
+    }
+    
+    .confirmation-hero p {
+        font-size: 1rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto;
+        color: white;
+    }
+    
+    .status-container {
+        padding: 40px 0;
+        background: #f8f9fa;
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+    }
+    
+    .status-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto;
+        width: 100%;
+    }
+    
+    .status-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #4a5568, #2d3748);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2.5rem;
+        animation: pulse 2s infinite;
+        color: white;
+    }
+    
+    @@keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    .status-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #2d3748;
+    }
+    
+    .status-subtitle {
+        font-size: 1rem;
+        color: #718096;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+    
+    .payment-details {
+        background: #f7fafc;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+        text-align: left;
+    }
+    
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .detail-row:last-child {
+        border-bottom: none;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #2d3748;
+    }
+    
+    .detail-label {
+        color: #718096;
+        font-weight: 500;
+    }
+    
+    .detail-value {
+        color: #2d3748;
+        font-weight: 600;
+    }
+    
+    .waiting-info {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 12px;
+        padding: 15px;
+        margin: 15px 0;
+        text-align: left;
+    }
+    
+    .waiting-info h4 {
+        color: #856404;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    
+    .waiting-info p {
+        color: #856404;
+        margin: 0;
+        line-height: 1.5;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #2d3748, #4a5568);
+        border: none;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(45, 55, 72, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+    
+    .btn-secondary {
+        background: white;
+        border: 2px solid #2d3748;
+        color: #2d3748;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+        background: #2d3748;
+        color: white;
+        text-decoration: none;
+    }
+    
+    .timeline {
+        margin-top: 20px;
+        text-align: left;
+    }
+    
+    .timeline-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        padding: 12px;
+        background: #f7fafc;
+        border-radius: 8px;
+        border-left: 4px solid #e2e8f0;
+    }
+    
+    .timeline-item.completed {
+        border-left-color: #48bb78;
+        background: #f0fff4;
+    }
+    
+    .timeline-item.current {
+        border-left-color: #667eea;
+        background: #f0f4ff;
+    }
+    
+    .timeline-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 12px;
+        font-size: 1rem;
+    }
+    
+    .timeline-item.completed .timeline-icon {
+        background: #48bb78;
+        color: white;
+    }
+    
+    .timeline-item.current .timeline-icon {
+        background: #2d3748;
+        color: white;
+    }
+    
+    .timeline-item.pending .timeline-icon {
+        background: #e2e8f0;
+        color: #718096;
+    }
+    
+    .timeline-content h5 {
+        margin: 0 0 3px 0;
+        font-weight: 600;
+        color: #2d3748;
+        font-size: 0.9rem;
+    }
+    
+    .timeline-content p {
+        margin: 0;
+        color: #718096;
+        font-size: 0.8rem;
+    }
+    
+    @@media (max-width: 768px) {
+        .confirmation-hero h1 {
+            font-size: 1.5rem;
+        }
+        
+        .confirmation-hero {
+            padding: 30px 0;
+        }
+        
+        .status-container {
+            padding: 20px 0;
+        }
+        
+        .status-card {
+            padding: 20px;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .detail-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+    }
+</style>
+
+<div class="confirmation-hero">
+    <div class="container">
+        <h1>Payment Submitted</h1>
+        <p>Your payment is being processed. Please wait for admin approval to complete your membership activation.</p>
+    </div>
+</div>
+
+<div class="status-container">
+    <div class="container">
+        <div class="status-card">
+            <div class="status-icon">⏳</div>
+            <h2 class="status-title">Payment Pending Approval</h2>
+            <p class="status-subtitle">Your payment has been submitted successfully and is now waiting for admin review. You will be notified once your membership is activated.</p>
+            
+            @{
+                var plan = Context.Request.Query["plan"].ToString();
+                if (string.IsNullOrWhiteSpace(plan)) { plan = "Standard"; }
+                decimal amount = plan == "Premium" ? 1999 : (plan == "Basic" ? 799 : 1299);
+                var transactionId = "TXN" + DateTime.Now.ToString("yyyyMMddHHmmss");
+            }
+            
+            <div class="payment-details">
+                <div class="detail-row">
+                    <span class="detail-label">Transaction ID:</span>
+                    <span class="detail-value">@transactionId</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Plan:</span>
+                    <span class="detail-value">@plan</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Amount:</span>
+                    <span class="detail-value">₱@amount.ToString("N0")</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value">GCash</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Submitted:</span>
+                    <span class="detail-value">@DateTime.Now.ToString("MMM dd, yyyy 'at' h:mm tt")</span>
+                </div>
+            </div>
+            
+            <div class="waiting-info">
+                <h4>⏰ What happens next?</h4>
+                <p>Our admin team will review your payment and receipt within 24 hours. You'll receive an email notification once your membership is approved and activated. You can check your membership status anytime in your profile.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item completed">
+                    <div class="timeline-icon">✓</div>
+                    <div class="timeline-content">
+                        <h5>Payment Submitted</h5>
+                        <p>Your payment details have been received</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item current">
+                    <div class="timeline-icon">⏳</div>
+                    <div class="timeline-content">
+                        <h5>Admin Review</h5>
+                        <p>Waiting for admin approval (usually within 24 hours)</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item pending">
+                    <div class="timeline-icon">📧</div>
+                    <div class="timeline-content">
+                        <h5>Email Notification</h5>
+                        <p>You'll receive confirmation once approved</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item pending">
+                    <div class="timeline-icon">🎉</div>
+                    <div class="timeline-content">
+                        <h5>Membership Activated</h5>
+                        <p>Your gym membership will be fully active</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal shown on arrival -->
+<div class="modal fade" id="paymentSuccessModal" tabindex="-1" aria-labelledby="paymentSuccessLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="paymentSuccessLabel">Payment Submitted</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex align-items-center mb-2">
+                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width:36px;height:36px;">✓</div>
+                    <div>
+                        <div class="fw-semibold">Successfully sent!</div>
+                        <div class="text-muted small">We are reviewing your receipt. You'll be notified once approved.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-dark rounded-pill" data-bs-dismiss="modal">Okay</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Show success modal when landing on confirmation page
+    try {
+        var modalEl = document.getElementById('paymentSuccessModal');
+        if (modalEl && window.bootstrap) {
+            var modal = new bootstrap.Modal(modalEl);
+            setTimeout(function(){ modal.show(); }, 300);
+        }
+    } catch { }
+    // Auto-refresh page every 30 seconds to check for status updates
+    setTimeout(function() {
+        location.reload();
+    }, 30000);
+    
+    // Show a subtle notification that the page will auto-refresh
+    setTimeout(function() {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        `;
+        notification.textContent = 'Page will auto-refresh in 30 seconds to check for updates';
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+            notification.remove();
+        }, 5000);
+    }, 25000);
+});
+</script>

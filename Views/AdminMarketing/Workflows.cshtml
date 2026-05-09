@@ -1,0 +1,30 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Lead Nurture Workflows</h3>
+    <small class="text-muted">Build simple automated sequences for follow-ups.</small>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Workflow Name</label>
+                <input class="form-control" placeholder="e.g. Trial to Member" />
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">Steps</label>
+                <textarea class="form-control" rows="4" placeholder="Day 0: Welcome Email
+Day 2: SMS reminder
+Day 7: Offer email"></textarea>
+            </div>
+        </div>
+        <div class="text-end mt-3">
+            <button class="btn btn-dark">Save Workflow</button>
+        </div>
+    </div>
+</div>
+
+

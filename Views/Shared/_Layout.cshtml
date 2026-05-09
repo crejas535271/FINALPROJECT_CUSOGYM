@@ -1,0 +1,547 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RVC GYM</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CUSO_FinalProject.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <style>
+        .nav-cta{ background:transparent; border:0; color:#000; text-decoration:none; font-weight:600; border-radius:30px; padding:8px 16px; display:inline-flex; align-items:center; gap:8px; }
+        .nav-cta:hover{ background:rgba(0,0,0,.06); color:#000; text-decoration:none; }
+        .nav-cta .bi{ font-size:20px; line-height:1; }
+        .nav-cta .bi-person-circle{ font-size:24px; }
+        .navbar .nav-link{ color:#000 !important; text-decoration:none; }
+        .navbar .nav-link:hover{ color:#000 !important; text-decoration:none; background:rgba(0,0,0,.04); border-radius:10px; }
+        
+        /* Notification Modal Scrollable */
+        #notificationsModal .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+        
+        /* Custom scrollbar styling */
+        #notificationsModal .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        #notificationsModal .modal-body::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        #notificationsModal .modal-body::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+        
+        #notificationsModal .modal-body::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+@using CUSO_FinalProject.Data
+@using CUSO_FinalProject.Models
+@inject ApplicationDbContext Db
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top py-2">
+            <div class="container">
+                <!-- Logo (links to Home) -->
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/cuso-logo.png" alt="CUSO Logo" style="width:50px; height:50px; border-radius:40px;" />
+                    CUSO GYM
+                </a>
+
+                <!-- Mobile toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Nav -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <!-- CENTER: Primary links -->
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link fw-semibold" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold" href="/#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold" href="/#services">Services</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold" href="/#why">Why us</a></li>
+                        <li class="nav-item"><a class="nav-link fw-semibold" href="/#contact">Contact</a></li>
+                    </ul>
+
+                    <!-- RIGHT: Login/Logout based on session -->
+                    <ul class="navbar-nav align-items-center" style="gap:10px;">
+                        @{
+                            var isLoggedIn = Context.Session.GetInt32("MemberId") != null || Context.Session.GetInt32("AdminId") != null;
+                            var isAdmin = Context.Session.GetInt32("AdminId") != null;
+                            var memberId = Context.Session.GetInt32("MemberId");
+
+                            // Build notifications based on Billing status and announcements for the logged-in member
+                            var billingUpdates = new List<Billing>();
+                            var announcementCount = 0;
+                            if (memberId != null)
+                            {
+                                billingUpdates = Db.Billings
+                                    .Where(b => b.MemberId == memberId.Value && (b.PaymentStatus == "Paid" || b.PaymentStatus == "Failed"))
+                                    .OrderByDescending(b => b.CreatedAtUtc)
+                                    .Take(10)
+                                    .ToList();
+                                
+                                announcementCount = Db.Announcements
+                                    .Where(a => a.IsActive && (a.ExpiresAt == null || a.ExpiresAt > DateTime.UtcNow))
+                                    .Count();
+                            }
+                            var notificationCount = billingUpdates.Count + announcementCount;
+                        }
+                        @if (isLoggedIn && !isAdmin)
+                        {
+                            <li class="nav-item">
+                                <button type="button" class="nav-cta position-relative" data-bs-toggle="modal" data-bs-target="#notificationsModal" style="padding: 8px 12px;">
+                                    <i class="bi bi-bell" style="font-size: 1.6rem;"></i>
+                                    <span class="position-absolute top-0 end-0 badge rounded-pill bg-danger" id="notificationBadge" style="display:@(notificationCount > 0 ? "inline-block" : "none"); font-size: 0.7rem; padding: 2px 6px; transform: translate(35%, -35%);">@notificationCount</span>
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-dark bg-white text-dark rounded-pill px-4" asp-controller="Home" asp-action="Membership">Membership</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="btn btn-dark text-white rounded-pill px-4 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">My Profile</a>
+                                <ul class="dropdown-menu dropdown-menu-end profile-menu">
+                                    <li><a class="dropdown-item" asp-controller="MemberSettings" asp-action="Index">Settings</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item text-black">Logout</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else if (isAdmin)
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-dark rounded-pill px-4" asp-controller="AdminContacts" asp-action="Index">Contacts</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-dark text-white rounded-pill px-4" asp-controller="Account" asp-action="Login">
+                                    Login
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+
+    <div class="">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <img src="~/images/cuso-logo.png" alt="CUSO Logo" class="footer-logo" />
+                        <h3>CUSO GYM</h3>
+                    </div>
+                    <p>Transform your fitness journey with professional training and state-of-the-art equipment.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">t</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">ig</a>
+                        <a href="#" class="social-link">yt</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Personal Training</a></li>
+                        <li><a href="#">Group Classes</a></li>
+                        <li><a href="#">Nutrition Counseling</a></li>
+                        <li><a href="#">Fitness Assessment</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Programs</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Strength Training</a></li>
+                        <li><a href="#">Cardio Programs</a></li>
+                        <li><a href="#">Weight Loss</a></li>
+                        <li><a href="#">Muscle Building</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Membership</a></li>
+                        <li><a href="#">Schedule</a></li>
+                        <li><a href="#">Trainers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p>📍 3H8W+7HQ, New, Matina Pangi Rd Davao City</p>
+                        <p>📞 63+ 9855259431</p>
+                        <p>✉️ cusogym@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 CUSO GYM. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating Message Icon -->
+    <div class="floating-message">
+        <a href="#" class="message-icon" title="Send us a message" data-bs-toggle="modal" data-bs-target="#chatModal">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16Z" fill="currentColor"/>
+                <path d="M7 9H17V11H7V9ZM7 12H15V14H7V12Z" fill="currentColor"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Chat Modal -->
+    <div class="modal chat-modal fade" id="chatModal" tabindex="-1" aria-labelledby="chatModalLabel" aria-hidden="true" data-bs-backdrop="false">
+        <div class="modal-dialog chat-modal__dialog">
+            <div class="modal-content chat-modal__content">
+                <div class="chat-modal__header d-flex align-items-center justify-content-between">
+                    <h6 class="mb-0" id="chatModalLabel">CUSO Support</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="chat-window">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-msg chat-msg--bot">Hi! How can we help you today?</div>
+                    </div>
+                    <form class="chat-input d-flex" id="chatForm">
+                        <textarea class="form-control border-0" id="chatText" placeholder="Type your message..." autocomplete="off"></textarea>
+                        <button type="submit" class="btn btn-dark chat-send" id="chatSendBtn" aria-label="Send">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal fade" id="notificationsModal" tabindex="-1" aria-labelledby="notificationsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="notificationsModalLabel">
+                        <i class="bi bi-bell me-2"></i>Notifications
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    @{
+                        // Get payment notifications
+                        var memberIdForModal = Context.Session.GetInt32("MemberId");
+                        var updatesForModal = new List<Billing>();
+                        if (memberIdForModal != null)
+                        {
+                            updatesForModal = Db.Billings
+                                .Where(b => b.MemberId == memberIdForModal.Value && (b.PaymentStatus == "Paid" || b.PaymentStatus == "Failed"))
+                                .OrderByDescending(b => b.CreatedAtUtc)
+                                .Take(10)
+                                .ToList();
+                        }
+
+                        // Get announcements
+                        var activeAnnouncements = new List<Announcement>();
+                        if (memberIdForModal != null)
+                        {
+                            activeAnnouncements = Db.Announcements
+                                .Where(a => a.IsActive && (a.ExpiresAt == null || a.ExpiresAt > DateTime.UtcNow))
+                                .OrderByDescending(a => a.CreatedAt)
+                                .Take(5)
+                                .ToList();
+                        }
+                    }
+
+                    @if (activeAnnouncements.Any() || updatesForModal.Any())
+                    {
+                        <!-- Announcements Section -->
+                        @if (activeAnnouncements.Any())
+                        {
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-primary mb-3">
+                                    <i class="bi bi-megaphone me-2"></i>Announcements
+                                </h6>
+                                <div class="list-group list-group-flush">
+                                    @foreach (var announcement in activeAnnouncements)
+                                    {
+                                        <div class="list-group-item border-0 px-0 py-2">
+                                            <div class="d-flex align-items-start">
+                                                <div class="me-3" aria-hidden="true">
+                                                    <i class="bi bi-megaphone text-primary"></i>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <div class="d-flex align-items-center mb-1">
+                                                        <strong class="text-dark">@announcement.Title</strong>
+                                                    </div>
+                                                    <div class="text-muted small mb-1">@announcement.Message</div>
+                                                    <div class="text-muted small">Posted by @announcement.CreatedBy on @announcement.CreatedAt.ToLocalTime().ToString("MMM dd, yyyy h:mm tt")</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Payment Notifications Section -->
+                        @if (updatesForModal.Any())
+                        {
+                            <div class="mb-4">
+                                <h6 class="fw-bold text-success mb-3">
+                                    <i class="bi bi-credit-card me-2"></i>Payment Updates
+                                </h6>
+                                <div class="list-group list-group-flush">
+                                    @foreach (var b in updatesForModal)
+                                    {
+                                        var isApproved = string.Equals(b.PaymentStatus, "Paid", StringComparison.OrdinalIgnoreCase);
+                                        <div class="list-group-item border-0 px-0 py-2">
+                                            <div class="d-flex align-items-start">
+                                                <div class="me-3" aria-hidden="true">
+                                                    <i class="bi @(isApproved ? "bi-check-circle-fill text-success" : "bi-x-circle-fill text-danger")"></i>
+                                                </div>
+                                                <div class="flex-grow-1">
+                                                    <div class="fw-semibold">Payment @(isApproved ? "Approved" : "Not Approved")</div>
+                                                    <div class="text-muted small">Ref: @b.ReferenceNumber • @b.PlanName • @b.CreatedAtUtc.ToLocalTime().ToString("MMM dd, yyyy h:mm tt")</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted py-4" id="notificationsEmpty">
+                            <i class="bi bi-bell-slash fs-1"></i>
+                            <div class="mt-2">No notifications</div>
+                        </div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-dark" onclick="markAllAsRead()">Mark All as Read</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        (function(){
+            const form = document.getElementById('chatForm');
+            if(!form) return;
+            const input = document.getElementById('chatText');
+            const messages = document.getElementById('chatMessages');
+            const sendBtn = document.getElementById('chatSendBtn');
+
+            // Lightweight knowledge base for instant answers
+            const kb = {
+                membership: `We offer three plans:\n\n- Basic: ₱799/mo — Gym floor access, locker & showers, 1 guest pass/month.\n- Standard: ₱1,299/mo — Everything in Basic + unlimited classes + 1 PT assessment.\n- Premium: ₱1,999/mo — Everything in Standard + 4 PT sessions/month + priority support.`,
+                services: `Our core services include: Personal Training, Group Classes, Nutrition Counseling, Fitness Assessment.`,
+                location: `We are located at: 3H8W+7HQ, New, Matina Pangi Rd, Davao City.`,
+                contact: `Contact us: Phone 63+ 9855259431 • Email cusogym@gmail.com • Hours: Mon–Sun 6am–10pm.`,
+                trainers: `Active, certified trainers are available. You can view them on the Membership page under Available Trainers.`
+            };
+
+            function getLocalAnswer(text){
+                const q = (text || '').toLowerCase();
+                const parts = [];
+                if(/member|plan|price|premium|standard|basic/.test(q)) parts.push(kb.membership);
+                if(/service|class|training|nutrition|assessment/.test(q)) parts.push(kb.services);
+                if(/where|location|address|branch/.test(q)) parts.push(kb.location);
+                if(/contact|email|phone|number|hours|time/.test(q)) parts.push(kb.contact);
+                if(/trainer|coach|pt/.test(q)) parts.push(kb.trainers);
+                if(parts.length) return parts.join('\n\n');
+                return '';
+            }
+
+            // Auto-grow textarea
+            const autoSize = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; };
+            input.addEventListener('input', autoSize);
+            autoSize();
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                const text = (input.value || '').trim();
+                if(!text) return;
+                const userMsg = document.createElement('div');
+                userMsg.className = 'chat-msg chat-msg--user';
+                userMsg.textContent = text;
+                messages.appendChild(userMsg);
+                input.value=''; autoSize();
+                messages.scrollTop = messages.scrollHeight;
+
+                // Instant local answer for common queries
+                const local = getLocalAnswer(text);
+                if(local){
+                    const bot = document.createElement('div');
+                    bot.className = 'chat-msg chat-msg--bot';
+                    bot.textContent = local;
+                    messages.appendChild(bot);
+                    messages.scrollTop = messages.scrollHeight;
+                    return; // Skip remote call
+                }
+
+                // Call LLM via OpenRouter with retry + fallback models
+                const apiKey = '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';
+                const referer = window.location.origin;
+                const title = document.title || 'CUSO GYM';
+
+                function sanitizeReply(s){
+                    if(!s) return '';
+                    let out = String(s);
+                    out = out.replace(/<think>[\s\S]*?<\\\/think>/g, '');
+                    out = out.replace(/^"|"$/g, '').trim();
+                    return out;
+                }
+
+                async function callModel(model, messages, retries=2, timeoutMs=12000){
+                    for(let attempt=0; attempt<=retries; attempt++){
+                        const ctrl = new AbortController();
+                        const to = setTimeout(()=>ctrl.abort(), timeoutMs);
+                        try{
+                            const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+                                method: 'POST',
+                                signal: ctrl.signal,
+                                headers: {
+                                    'Authorization': 'Bearer ' + apiKey,
+                                    'HTTP-Referer': referer,
+                                    'X-Title': title,
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({ model, include_reasoning: false, temperature: 0.3, messages })
+                            });
+                            clearTimeout(to);
+                            if(!res.ok) throw new Error('HTTP '+res.status);
+                            const data = await res.json();
+                            const content = data?.choices?.[0]?.message?.content;
+                            const reply = sanitizeReply(content);
+                            if(reply) return reply;
+                        }catch(err){ /* retry */ }
+                    }
+                    return '';
+                }
+
+                const thinking = document.createElement('div');
+                thinking.className = 'chat-msg chat-msg--bot';
+                thinking.textContent = 'Replying...';
+                messages.appendChild(thinking);
+                sendBtn.disabled = true;
+
+                (async () => {
+                    try{
+                        const systemMsg = { role:'system', content: `You are CUSO GYM support. Be concise, friendly, and accurate. Answer ONLY about the gym. If asked about our offerings, use this context:\n\nMembership Plans:\n- Basic: ₱799/mo — Gym floor access, locker & showers, 1 guest pass/month.\n- Standard: ₱1,299/mo — Everything in Basic + unlimited classes + 1 PT assessment.\n- Premium: ₱1,999/mo — Everything in Standard + 4 PT sessions/month + priority support.\nServices: Personal Training, Group Classes, Nutrition Counseling, Fitness Assessment.\nLocation: 3H8W+7HQ, New, Matina Pangi Rd, Davao City.\nContact: Phone 63+ 9855259431, Email cusogym@gmail.com, Hours Mon–Sun 6am–10pm.\nIf you do not know the answer from this page context, ask a brief clarifying question.` };
+                        const userMsg = { role:'user', content: text };
+                        const msgs = [systemMsg, userMsg];
+
+                        const models = [
+                            'deepseek/deepseek-r1:free',
+                            'openai/gpt-4o-mini',
+                            'google/gemini-flash-1.5'
+                        ];
+
+                        let reply = '';
+                        for(const m of models){
+                            reply = await callModel(m, msgs);
+                            if(reply) break;
+                        }
+
+                        thinking.remove();
+                        const bot = document.createElement('div');
+                        bot.className = 'chat-msg chat-msg--bot';
+                        bot.textContent = reply || 'I’m having trouble reaching the chat service right now. Please try again in a moment or ask about membership plans, services, hours, or location.';
+                        messages.appendChild(bot);
+                        messages.scrollTop = messages.scrollHeight;
+                    }catch(err){
+                        thinking.remove();
+                        const bot = document.createElement('div');
+                        bot.className = 'chat-msg chat-msg--bot';
+                        bot.textContent = 'I’m having trouble reaching the chat service right now. Please try again shortly.';
+                        messages.appendChild(bot);
+                    }finally{
+                        sendBtn.disabled = false;
+                    }
+                })();
+            });
+        })();
+
+        // Notifications functionality
+        function markAllAsRead() {
+            const badge = document.getElementById('notificationBadge');
+            if (badge) {
+                badge.style.display = 'none';
+            }
+            
+            // Show success message
+            const toast = document.createElement('div');
+            toast.className = 'toast align-items-center text-white bg-success border-0 position-fixed top-0 end-0 m-3';
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        All notifications marked as read
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            // Remove toast after it's hidden
+            toast.addEventListener('hidden.bs.toast', () => {
+                toast.remove();
+            });
+        }
+
+        // Remove demo auto-show of badge; count is server-rendered
+    </script>
+</body>
+</html>

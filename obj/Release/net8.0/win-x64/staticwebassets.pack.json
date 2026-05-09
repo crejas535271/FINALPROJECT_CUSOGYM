@@ -1,0 +1,357 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\obj\\Release\\net8.0\\win-x64\\scopedcss\\projectbundle\\CUSO_FinalProject.bundle.scp.css",
+      "PackagePath": "staticwebassets\\CUSO_FinalProject.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\Active-Programs.png",
+      "PackagePath": "staticwebassets\\images\\Active-Programs.png"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\Total-Branches.png",
+      "PackagePath": "staticwebassets\\images\\Total-Branches.png"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\Total-Users.png",
+      "PackagePath": "staticwebassets\\images\\Total-Users.png"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\bg-image.jpg",
+      "PackagePath": "staticwebassets\\images\\bg-image.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\cuso-logo.png",
+      "PackagePath": "staticwebassets\\images\\cuso-logo.png"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\gcash.jpg",
+      "PackagePath": "staticwebassets\\images\\gcash.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\gym-1.jpg",
+      "PackagePath": "staticwebassets\\images\\gym-1.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\gym-2.jpg",
+      "PackagePath": "staticwebassets\\images\\gym-2.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\service-cardio.jpg",
+      "PackagePath": "staticwebassets\\images\\service-cardio.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\service-coach.jpg",
+      "PackagePath": "staticwebassets\\images\\service-coach.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\images\\service-strength.jpg",
+      "PackagePath": "staticwebassets\\images\\service-strength.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\0524995e21e24685a4a22e84554d332f.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\0524995e21e24685a4a22e84554d332f.webp"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\0c833049baac48df90718045d803b2f8.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\0c833049baac48df90718045d803b2f8.webp"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\1197f167f0ad4aacb84bbc005a35a3b2.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\1197f167f0ad4aacb84bbc005a35a3b2.webp"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\1ddb930db0134210a7da9f58a3f234c9.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\1ddb930db0134210a7da9f58a3f234c9.webp"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\2d90edc88eed406f9ed869c086082705.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\2d90edc88eed406f9ed869c086082705.webp"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\36642184e878435d9ab704c9f65dd620.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\36642184e878435d9ab704c9f65dd620.webp"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\5f54475d0ff740919d9dfb3c9e9808c6.jpg",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\5f54475d0ff740919d9dfb3c9e9808c6.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\78f44bc6700e4aa8bd008fbd596b24aa.jpg",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\78f44bc6700e4aa8bd008fbd596b24aa.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\868b8c523779482380f48c7dadf030c9.jpg",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\868b8c523779482380f48c7dadf030c9.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\904b3dc05c8a44b5ad80c0a537f6675f.jpg",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\904b3dc05c8a44b5ad80c0a537f6675f.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\d95669cbf700457680a4e1bf350a3b55.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\d95669cbf700457680a4e1bf350a3b55.webp"
+    },
+    {
+      "Id": "C:\\Users\\Christian\\source\\repos\\CUSO_FinalProject\\CUSO_FinalProject\\wwwroot\\uploads\\receipts\\f0dd5ac1ae2b46e09b2e4aa06154d9f6.webp",
+      "PackagePath": "staticwebassets\\uploads\\receipts\\f0dd5ac1ae2b46e09b2e4aa06154d9f6.webp"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.CUSO_FinalProject.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.build.CUSO_FinalProject.props",
+      "PackagePath": "build\\CUSO_FinalProject.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.buildMultiTargeting.CUSO_FinalProject.props",
+      "PackagePath": "buildMultiTargeting\\CUSO_FinalProject.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.buildTransitive.CUSO_FinalProject.props",
+      "PackagePath": "buildTransitive\\CUSO_FinalProject.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

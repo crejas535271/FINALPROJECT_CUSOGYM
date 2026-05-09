@@ -1,0 +1,224 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Billing";
+}
+
+<style>
+    .pay-wrap{background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.08)}
+    .pay-method{display:flex;gap:14px;align-items:center;}
+    .pay-pill{border:1px solid #e5e5e5;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px;min-width:120px;justify-content:center;color:#666}
+    .pay-pill.disabled{position:relative;opacity:.5}
+    .pay-pill.disabled:after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;background:#dc3545;transform:rotate(-15deg)}
+    .pay-pill.active{border-color:#000;color:#000;font-weight:700}
+    .steps{display:flex;gap:26px;justify-content:center;margin-bottom:18px}
+    .step{display:flex;align-items:center;gap:8px;color:#888}
+    .step .dot{width:22px;height:22px;border-radius:50%;border:2px solid #ddd;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+    .step.active{color:#000}
+    .step.active .dot{border-color:#000}
+    .summary{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:12px}
+    .selected-plan{transform:scale(1.02); border:2px solid #000}
+    .btn-confirm{width:100%; border-radius:999px}
+    .info-box{background:#f6f9ff;border:1px solid #e1e8ff;border-radius:12px;padding:12px 14px;color:#243b53}
+    .info-box .label{font-weight:700;color:#102a43}
+    .plan-card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 12px 32px rgba(0,0,0,.08);border:2px solid #000}
+    .plan-badge{display:inline-block;background:#000;color:white;padding:6px 16px;border-radius:20px;font-size:0.9rem;font-weight:600;margin-bottom:15px}
+    .plan-title{font-size:1.8rem;font-weight:700;margin-bottom:10px;color:#2d3748}
+    .plan-price{font-size:2.5rem;font-weight:800;color:#2d3748;margin-bottom:5px}
+    .plan-period{color:#718096;font-size:1rem;margin-bottom:20px}
+    .plan-features{list-style:none;padding:0;margin-bottom:20px}
+    .plan-features li{padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;color:#4a5568}
+    .plan-features li:last-child{border-bottom:none}
+    .plan-features li::before{content:"✓";color:#48bb78;font-weight:bold;margin-right:12px;font-size:1.1rem}
+    .upload-area{border:2px dashed #cbd5e0;border-radius:12px;padding:20px;text-align:center;background:#f7fafc;transition:all 0.3s ease;cursor:pointer;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+    .upload-area:hover{border-color:#667eea;background:#f0f4ff}
+    .upload-area.dragover{border-color:#667eea;background:#e6f3ff}
+    .upload-icon{font-size:1.8rem;color:#a0aec0;margin-bottom:8px}
+    .upload-text{font-weight:600;color:#2d3748;margin-bottom:8px}
+    .upload-hint{color:#718096;font-size:0.9rem}
+</style>
+
+<div class="container py-5">
+    <h2 class="fw-bold mb-3">Billing</h2>
+    <p class="text-muted">Review your plan and complete payment using GCash.</p>
+
+    @{
+        var plan = Context.Request.Query["plan"].ToString();
+        if (string.IsNullOrWhiteSpace(plan)) { plan = "Standard"; }
+        decimal amount = plan == "Premium" ? 1999 : (plan == "Basic" ? 799 : 1299);
+    }
+
+    <div class="steps">
+        <div class="step active"><span class="dot">1</span> Customer Details</div>
+        <div class="step active"><span class="dot">2</span> Payment Method</div>
+        <div class="step"><span class="dot">3</span> Confirmation</div>
+    </div>
+
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="plan-card">
+                <div class="plan-badge">@plan</div>
+                <h3 class="plan-title">@(plan == "Basic" ? "Essential" : plan == "Standard" ? "Complete" : "Elite")</h3>
+                <p class="text-muted mb-3">@(plan == "Basic" ? "Perfect for beginners who want to start their fitness journey with essential amenities." : plan == "Standard" ? "Our most popular choice with unlimited classes and personal training assessment." : "For serious fitness enthusiasts who want maximum results with personal training sessions.")</p>
+                <div class="plan-price">₱@amount.ToString("N0")</div>
+                <div class="plan-period">per month</div>
+                <ul class="plan-features">
+                    @if (plan == "Basic")
+                    {
+                        <li>Full gym floor access</li>
+                        <li>Locker & shower facilities</li>
+                        <li>1 guest pass per month</li>
+                        <li>Basic equipment training</li>
+                        <li>24/7 facility access</li>
+                    }
+                    else if (plan == "Standard")
+                    {
+                        <li>Everything in Basic</li>
+                        <li>Unlimited group classes</li>
+                        <li>1 personal training assessment</li>
+                        <li>Nutrition consultation</li>
+                        <li>Progress tracking</li>
+                        <li>Priority booking</li>
+                    }
+                    else
+                    {
+                        <li>Everything in Standard</li>
+                        <li>4 personal training sessions</li>
+                        <li>Priority customer support</li>
+                        <li>Custom meal plans</li>
+                        <li>Advanced equipment access</li>
+                        <li>Exclusive member events</li>
+                    }
+                </ul>
+                <div class="mt-3">
+                    <p class="mb-1"><strong>Next Bill:</strong> @DateTime.UtcNow.AddMonths(1).ToString("MMM dd, yyyy")</p>
+                    <a href="/Home/Membership" class="btn btn-outline-dark">Change Plan</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="pay-wrap p-4">
+                <h5 class="fw-bold mb-3">Payment Method</h5>
+                <div class="pay-method mb-3">
+                    <div class="pay-pill active"><img src="/images/gcash.jpg" alt="gcash" height="18" /> GCash</div>
+                </div>
+                <div class="info-box mb-3">
+                    <div><span class="label">Send GCash payment to:</span> 09855259431</div>
+                    <div class="text-muted" style="font-size:.9rem;">Include your full name in the note. Upload the receipt screenshot below.</div>
+                </div>
+                <form asp-action="SubmitBilling" asp-controller="Home" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="plan" value="@plan" />
+                    <input type="hidden" name="amount" value="@amount" />
+                    <div class="mb-3">
+                        <label class="form-label">GCash Name</label>
+                        <input class="form-control" placeholder="Account Name" name="gcashName" required />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Upload Receipt</label>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">📁</div>
+                            <div class="upload-text">Drag & drop your receipt here</div>
+                            <div class="upload-hint">or click to browse files</div>
+                            <input type="file" id="receiptFile" name="receiptFile" accept="image/*,application/pdf" style="display: none;" />
+                        </div>
+                        <small class="text-muted">Accepted: JPG, PNG or PDF. Max 5MB.</small>
+                    </div>
+                    <div class="summary mb-3">
+                        <div class="d-flex justify-content-between"><span>Subtotal</span><strong>₱@amount.ToString("N0")</strong></div>
+                        <div class="d-flex justify-content-between"><span>Convenience fee</span><span>₱0</span></div>
+                        <hr class="my-2" />
+                        <div class="d-flex justify-content-between"><span>Total Amount</span><strong>₱@amount.ToString("N0")</strong></div>
+                    </div>
+                    <button type="submit" class="btn btn-dark btn-confirm">Confirm Payment</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="paymentSuccessModal" tabindex="-1" aria-labelledby="paymentSuccessLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="paymentSuccessLabel">Payment Submitted</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex align-items-center mb-2">
+          <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width:36px;height:36px;">✓</div>
+          <div>
+            <div class="fw-semibold">Successfully sent!</div>
+            <div class="text-muted small">Please wait for admin approval to activate your membership.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0">
+        <a href="/Home/PaymentConfirmation?plan=@plan" class="btn btn-dark rounded-pill">Continue</a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('receiptFile');
+    
+    // Click to upload
+    uploadArea.addEventListener('click', () => fileInput.click());
+    
+    // Drag and drop functionality
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileInput.files = files;
+            updateUploadArea(files[0]);
+        }
+    });
+    
+    // File input change
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            updateUploadArea(e.target.files[0]);
+        }
+    });
+    
+    function updateUploadArea(file) {
+        const uploadText = uploadArea.querySelector('.upload-text');
+        const uploadHint = uploadArea.querySelector('.upload-hint');
+        
+        uploadText.textContent = `Selected: ${file.name}`;
+        uploadHint.textContent = `${(file.size / 1024 / 1024).toFixed(1)} MB`;
+        uploadArea.style.borderColor = '#48bb78';
+        uploadArea.style.backgroundColor = '#f0fff4';
+    }
+});
+
+// Show modal immediately on submit; server will still process and PaymentConfirmation page remains accessible
+const billingForm = document.querySelector('form[asp-action="SubmitBilling"]');
+if (billingForm) {
+    billingForm.addEventListener('submit', function(e) {
+        const btn = billingForm.querySelector('.btn-confirm');
+        if (btn) { btn.textContent = 'Processing...'; btn.disabled = true; }
+        const modalEl = document.getElementById('paymentSuccessModal');
+        if (modalEl) {
+            var modal = new bootstrap.Modal(modalEl);
+            modal.show();
+        }
+    });
+}
+</script>
+

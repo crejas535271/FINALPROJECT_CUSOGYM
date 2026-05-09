@@ -1,0 +1,197 @@
+﻿@model CUSO_FinalProject.Models.DashboardViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Admin Dashboard";
+    var adminName = ViewBag.AdminName as string ?? "Admin";
+}
+
+<div class="container py-5">
+    <h1 class="mb-4">Welcome, @adminName!</h1>
+
+    <!-- KPI Row -->
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card p-4 shadow-sm rounded-4 d-flex flex-row align-items-center">
+                <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center" style="width:60px; height:60px; margin-right:15px;">
+                    <i class="bi bi-people fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold">Total Users</h6>
+                    <h2 class="text-primary">@Model.TotalUsers</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4 shadow-sm rounded-4 d-flex flex-row align-items-center">
+                <div class="rounded-circle bg-success text-white d-flex justify-content-center align-items-center" style="width:60px; height:60px; margin-right:15px;">
+                    <i class="bi bi-person-check fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold">Active Members</h6>
+                    <h2 class="text-success">@Model.ActiveMembers</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4 shadow-sm rounded-4 d-flex flex-row align-items-center">
+                <div class="rounded-circle bg-warning text-dark d-flex justify-content-center align-items-center" style="width:60px; height:60px; margin-right:15px;">
+                    <i class="bi bi-hourglass-split fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold">Pending Payments</h6>
+                    <h2 class="text-warning">@Model.PendingPayments</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-4 shadow-sm rounded-4 d-flex flex-row align-items-center">
+                <div class="rounded-circle bg-info text-white d-flex justify-content-center align-items-center" style="width:60px; height:60px; margin-right:15px;">
+                    <i class="bi bi-person-workspace fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold">Active Trainers</h6>
+                    <h2 class="text-info">@Model.TrainersCount</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Revenue / Trainers Row -->
+    <div class="row g-4 mt-1">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm rounded-4 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h6 class="fw-bold mb-0">Revenue (This Month)</h6>
+                    <span class="badge bg-dark">₱@Model.RevenueThisMonth.ToString("N0")</span>
+                </div>
+                <div class="text-muted small">All-time: ₱@Model.RevenueAllTime.ToString("N0")</div>
+                <canvas id="dashRevChart" height="260" class="mt-3"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm rounded-4 h-100">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h6 class="fw-bold mb-0">Recent Members</h6>
+                </div>
+                @if (Model.RecentMembers.Any())
+                {
+                    <ul class="list-group list-group-flush mt-2">
+                        @foreach (var m in Model.RecentMembers)
+                        {
+                            <li class="list-group-item d-flex align-items-center">
+                                <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center me-3" style="width:36px;height:36px;">@m.FirstName.Substring(0,1)</div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-semibold">@m.FullName</div>
+                                    <div class="text-muted small">@m.Email</div>
+                                </div>
+                                    <span class="badge bg-light text-dark">@m.CreatedAt.ToString("MMM dd")</span>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <div class="text-muted">No recent members.</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+            <div class="card shadow-sm rounded-4">
+                <div class="card-header bg-white border-0"><h6 class="fw-bold mb-0">Recent Payments</h6></div>
+                <div class="card-body">
+                    @if (Model.RecentPayments.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr><th>Member</th><th>Ref</th><th>Status</th><th class="text-end">Amount</th></tr>
+                                </thead>
+                                <tbody>
+                                @foreach (var p in Model.RecentPayments)
+                                {
+                                    <tr>
+                                        <td>@p.MemberName</td>
+                                        <td class="text-muted">@p.Payment.ReferenceNumber</td>
+                                        <td>
+                                            @if (p.Payment.PaymentStatus == "Paid") { <span class="badge bg-success">Paid</span>; }
+                                            else if (p.Payment.PaymentStatus == "Pending") { <span class="badge bg-warning text-dark">Pending</span>; }
+                                            else { <span class="badge bg-danger">Failed</span>; }
+                                        </td>
+                                        <td class="text-end">₱@p.Payment.Amount.ToString("N0")</td>
+                                    </tr>
+                                }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-muted">No recent payments.</div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card shadow-sm rounded-4">
+                <div class="card-header bg-white border-0"><h6 class="fw-bold mb-0">Recent Announcements</h6></div>
+                <div class="card-body">
+                    @{
+                        var recentAnnouncements = ViewBag.RecentAnnouncements as IEnumerable<dynamic>;
+                    }
+                    @if (recentAnnouncements != null && recentAnnouncements.Any())
+                    {
+                        <div class="list-group list-group-flush">
+                            @foreach (var announcement in recentAnnouncements)
+                            {
+                                <div class="list-group-item border-0 px-0 py-2">
+                                    <div class="d-flex align-items-start">
+                                        <div class="me-3" aria-hidden="true">
+                                            <i class="bi bi-megaphone text-primary"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex align-items-center mb-1">
+                                                <strong class="text-dark">@announcement.Title</strong>
+                                            </div>
+                                            <div class="text-muted small mb-1">@announcement.Message</div>
+                                            <div class="text-muted small">
+                                                Posted by @announcement.CreatedBy on @(((DateTime)announcement.CreatedAt).ToLocalTime().ToString("MMM dd, yyyy h:mm tt"))
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-muted">No announcements sent.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row g-3 mt-1">
+        <div class="col-md-3"><a class="btn btn-dark w-100 rounded-4" asp-controller="Admin" asp-action="ManageUsers">Manage Users</a></div>
+        <div class="col-md-3"><a class="btn btn-outline-dark w-100 rounded-4" asp-controller="Admin" asp-action="TrainerModule">Trainer Module</a></div>
+        <div class="col-md-3"><a class="btn btn-outline-dark w-100 rounded-4" asp-controller="AdminSales" asp-action="Index">Sales</a></div>
+        <div class="col-md-3"><a class="btn btn-outline-dark w-100 rounded-4" asp-controller="AdminReports" asp-action="Index">Reports</a></div>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        const dLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.DashMonthLabels ?? new string[]{}));
+        const dRevenue = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.DashMonthRevenue ?? new decimal[]{}));
+        const dCtx = document.getElementById('dashRevChart');
+        if (dCtx) {
+            new Chart(dCtx, { type:'line', data:{ labels: dLabels, datasets:[{ label:'Revenue', data: dRevenue, borderColor:'#000', backgroundColor:'rgba(0,0,0,.08)', tension:.35, fill:true }] }, options:{ plugins:{legend:{display:false}}, scales:{ y:{ beginAtZero:true } }, animation:{ duration:600 } } });
+        }
+    </script>
+}

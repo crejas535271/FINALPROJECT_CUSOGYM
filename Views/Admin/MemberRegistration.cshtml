@@ -1,0 +1,77 @@
+﻿@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Member Registration";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Member Registration</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="MemberRegistration" method="post">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="FirstName" class="form-label">First Name</label>
+                        <input type="text" class="form-control" id="FirstName" name="FirstName" placeholder="Enter first name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="LastName" class="form-label">Last Name</label>
+                        <input type="text" class="form-control" id="LastName" name="LastName" placeholder="Enter last name" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="Email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="Email" name="Email" placeholder="Enter email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="PhoneNumber" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="PhoneNumber" name="PhoneNumber" placeholder="Enter phone number" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="Gender" class="form-label">Gender</label>
+                        <select class="form-select" id="Gender" name="Gender" required>
+                            <option selected disabled>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="DateOfBirth" class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" id="DateOfBirth" name="DateOfBirth" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="MembershipType" class="form-label">Membership Type</label>
+                        <select class="form-select" id="MembershipType" name="MembershipType" required>
+                            <option selected disabled>Select Type</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Premium">Premium</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="StartDate" class="form-label">Start Date</label>
+                        <input type="date" class="form-control" id="StartDate" name="StartDate" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Address" class="form-label">Address</label>
+                    <textarea class="form-control" id="Address" name="Address" rows="2" placeholder="Enter full address"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-person-plus"></i> Register Member
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

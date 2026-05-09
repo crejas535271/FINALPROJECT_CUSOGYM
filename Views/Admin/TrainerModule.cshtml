@@ -1,0 +1,259 @@
+﻿@model IEnumerable<CUSO_FinalProject.Models.Trainer>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Trainer Module";
+}
+
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="settings-header d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h3 class="fw-bold mb-1">Trainer Module</h3>
+            <div class="text-muted">Manage all trainers in the system.</div>
+        </div>
+    </div>
+
+    <!-- Alerts -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Modern Table Card -->
+    <div class="card shadow-sm rounded-4 border-0">
+        <!-- Table Header with Search and Actions -->
+        <div class="card-header bg-white border-0 py-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0 bg-light border-secondary" placeholder="Search trainers..." id="trainerSearch">
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button class="btn btn-dark rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#trainerModal" onclick="resetTrainerForm()">
+                            <i class="bi bi-plus-lg me-2"></i>Add Trainer
+                        </button>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-secondary rounded-pill dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="bi bi-chevron-down me-1"></i>Actions
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-download me-2"></i>Export Trainers</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-upload me-2"></i>Import Trainers</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Content -->
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 rounded-4" id="trainersTable" style="border-radius: 1rem; overflow: hidden;">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">FULL NAME</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">EMAIL</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">SPECIALIZATION</th>
+                            <th class="border-0 fw-bold text-uppercase small text-muted px-4 py-3">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-5 px-4">
+                                    <i class="bi bi-people fs-1 text-muted"></i>
+                                    <div class="mt-2">No trainers found. Add a new one above.</div>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var t in Model)
+                            {
+                                <tr class="trainer-row">
+                                    <td class="py-4 px-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; font-size: 0.9rem; font-weight: 600;">
+                                                @(t.FullName?.Substring(0, 1) ?? "?")
+                                            </div>
+                                            <div>
+                                                <div class="fw-semibold">@t.FullName</div>
+                                                <div class="text-muted small">@t.Email</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="text-muted">@t.Email</div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="badge bg-light text-dark border">@t.Specialization</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span class="badge @(t.Status=="Active"?"bg-success":"bg-secondary")">@t.Status</span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @{
+            var current = (int)(ViewBag.CurrentPage ?? 1);
+            var pages = (int)(ViewBag.TotalPages ?? 1);
+            var total = (int)(ViewBag.TotalCount ?? 0);
+            var pageSize = (int)(ViewBag.PageSize ?? 7);
+        }
+        @if (pages > 1)
+        {
+            <div class="card-footer bg-white border-0 py-3">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="text-muted small">
+                            Showing @((current - 1) * pageSize + 1)-@(Math.Min(current * pageSize, total)) of @total
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <nav aria-label="Trainers pagination">
+                            <ul class="pagination justify-content-end mb-0">
+                                <li class="page-item @(current == 1 ? "disabled" : "")">
+                                    <a class="page-link border-0 rounded-pill me-1" href="@Url.Action("TrainerModule", new { page = current - 1 })">
+                                        <i class="bi bi-chevron-left"></i>
+                                    </a>
+                                </li>
+                                @for (int p = Math.Max(1, current - 2); p <= Math.Min(pages, current + 2); p++)
+                                {
+                                    <li class="page-item @(p == current ? "active" : "")">
+                                        <a class="page-link border-0 rounded-pill mx-1 @(p==current?"bg-dark text-white":"bg-light text-dark")" href="@Url.Action("TrainerModule", new { page = p })">@p</a>
+                                    </li>
+                                }
+                                @if (pages > current + 2)
+                                {
+                                    <li class="page-item disabled">
+                                        <span class="page-link border-0 rounded-pill mx-1 bg-light text-dark">...</span>
+                                    </li>
+                                    <li class="page-item">
+                                        <a class="page-link border-0 rounded-pill mx-1 bg-light text-dark" href="@Url.Action("TrainerModule", new { page = pages })">@pages</a>
+                                    </li>
+                                }
+                                <li class="page-item @(current == pages ? "disabled" : "")">
+                                    <a class="page-link border-0 rounded-pill ms-1" href="@Url.Action("TrainerModule", new { page = current + 1 })">
+                                        <i class="bi bi-chevron-right"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Unified Modern Modal for Add/Edit Trainer -->
+<div class="modal fade" id="trainerModal" tabindex="-1" aria-labelledby="trainerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius:16px; overflow:hidden;">
+            <div class="modal-header" style="background:#000; color:#fff;">
+                <h5 class="modal-title fw-semibold" id="trainerModalLabel">Add New Trainer</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" asp-action="AddTrainer" id="trainerForm">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="Id" id="trainerId" />
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input type="text" name="FullName" id="trainerName" class="form-control" placeholder="Enter trainer's full name" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Email Address</label>
+                            <input type="email" name="Email" id="trainerEmail" class="form-control" placeholder="Enter trainer's email" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Specialization</label>
+                            <input type="text" name="Specialization" id="trainerSpec" class="form-control" placeholder="e.g. Strength, Cardio, Yoga" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Status</label>
+                            <select name="Status" id="trainerStatus" class="form-select">
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success rounded-pill" id="trainerSubmitBtn">Save Trainer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // Search functionality
+        document.getElementById('trainerSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('.trainer-row');
+            
+            rows.forEach(function(row) {
+                const fullName = row.querySelector('td:first-child .fw-semibold').textContent.toLowerCase();
+                const email = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                const specialization = row.querySelector('td:nth-child(3) .badge').textContent.toLowerCase();
+                
+                if (fullName.includes(searchTerm) || email.includes(searchTerm) || specialization.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Fill edit
+        const trainerModal = document.getElementById('trainerModal');
+        trainerModal.addEventListener('show.bs.modal', function (event) {
+            const btn = event.relatedTarget;
+            if (!btn) { resetTrainerForm(); return; }
+            const id = btn.getAttribute('data-id');
+            if (!id) { resetTrainerForm(); return; }
+            document.getElementById('trainerModalLabel').textContent = 'Edit Trainer';
+            document.getElementById('trainerSubmitBtn').textContent = 'Save Changes';
+            document.getElementById('trainerForm').setAttribute('action', '/Admin/EditTrainer');
+            document.getElementById('trainerId').value = id || '0';
+            document.getElementById('trainerName').value = btn.getAttribute('data-name') || '';
+            document.getElementById('trainerEmail').value = btn.getAttribute('data-email') || '';
+            document.getElementById('trainerSpec').value = btn.getAttribute('data-spec') || '';
+            document.getElementById('trainerStatus').value = btn.getAttribute('data-status') || 'Active';
+        });
+
+        function resetTrainerForm(){
+            document.getElementById('trainerModalLabel').textContent = 'Add New Trainer';
+            document.getElementById('trainerSubmitBtn').textContent = 'Save Trainer';
+            document.getElementById('trainerForm').setAttribute('action', '/Admin/AddTrainer');
+            document.getElementById('trainerId').value = '0';
+            document.getElementById('trainerName').value = '';
+            document.getElementById('trainerEmail').value = '';
+            document.getElementById('trainerSpec').value = '';
+            document.getElementById('trainerStatus').value = 'Active';
+        }
+    </script>
+</div>

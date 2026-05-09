@@ -1,0 +1,28 @@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Segments</h3>
+    <small class="text-muted">Create dynamic groups like Active Members, Trials, High-Value, etc.</small>
+ </div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Segment Name</label>
+                <input class="form-control" placeholder="e.g. Active Members" />
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">Rules</label>
+                <input class="form-control" placeholder="e.g. Last Login < 30 days AND Purchases > 1" />
+            </div>
+        </div>
+        <div class="text-end mt-3">
+            <button class="btn btn-dark">Save Segment</button>
+        </div>
+    </div>
+</div>
+
+

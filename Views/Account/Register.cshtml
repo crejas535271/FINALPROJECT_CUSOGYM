@@ -1,0 +1,106 @@
+﻿@model CUSO_FinalProject.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="auth-title">Create Your Account</h1>
+            <p class="auth-subtitle">Simply sign up by entering your name, email, and password. Once registered, you'll be able to browse available programs, book sessions, and connect directly with our trainers. It's quick, easy, and free!</p>
+        </div>
+
+        <form asp-action="Register" method="post" class="auth-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="FirstName" class="form-label">
+                        <i class="form-icon bi bi-person"></i>
+                        First Name
+                    </label>
+                    <input asp-for="FirstName" class="form-input" placeholder="Enter your first name" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="LastName" class="form-label">
+                        <i class="form-icon bi bi-person"></i>
+                        Last Name
+                    </label>
+                    <input asp-for="LastName" class="form-input" placeholder="Enter your last name" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label">
+                    <i class="form-icon bi bi-envelope"></i>
+                    Email Address
+                </label>
+                <input asp-for="Email" class="form-input" placeholder="Enter your email address" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label">
+                        <i class="form-icon bi bi-lock"></i>
+                        Password
+                    </label>
+                    <div class="password-input">
+                        <input asp-for="Password" class="form-input" type="password" placeholder="Create a password (min 8 characters)" minlength="8" />
+                        <button type="button" class="password-toggle"><i class="bi bi-eye"></i></button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ConfirmPassword" class="form-label">
+                        <i class="form-icon bi bi-lock"></i>
+                        Confirm Password
+                    </label>
+                    <div class="password-input">
+                        <input asp-for="ConfirmPassword" class="form-input" type="password" placeholder="Confirm your password" minlength="8" />
+                        <button type="button" class="password-toggle"><i class="bi bi-eye"></i></button>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+
+            <div class="terms-checkbox">
+                <input type="checkbox" id="terms" class="checkbox-input" />
+                <label for="terms" class="checkbox-label">
+                    I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>.
+                </label>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                <i class="btn-icon bi bi-person-plus"></i>
+                Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a asp-controller="Account" asp-action="Login" class="auth-link">Sign in here</a></p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordToggles = document.querySelectorAll('.password-toggle');
+            
+            passwordToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                    input.setAttribute('type', type);
+                    this.textContent = type === 'password' ? '👁' : '🙈';
+                });
+            });
+        });
+    </script>
+}

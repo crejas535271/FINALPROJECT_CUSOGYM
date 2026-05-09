@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in to your CUSO GYM account to access your personalized fitness journey, track your progress, and book your next training session.</p>
+        </div>
+
+        <form method="post" asp-action="Login" class="auth-form">
+            @Html.AntiForgeryToken()
+            
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="form-icon bi bi-envelope"></i>
+                    Email Address
+                </label>
+                <input type="email" class="form-input" name="email" placeholder="Enter your email address" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">
+                    <i class="form-icon bi bi-lock"></i>
+                    Password
+                </label>
+                <div class="password-input">
+                    <input type="password" class="form-input" name="password" placeholder="Enter your password" required />
+                    <button type="button" class="password-toggle"><i class="bi bi-eye"></i></button>
+                </div>
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="error-message">@ViewBag.Error</div>
+            }
+
+            <div class="form-options">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" class="checkbox-input" />
+                    <label for="remember" class="checkbox-label">Remember me</label>
+                </div>
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                <i class="btn-icon bi bi-box-arrow-in-right"></i>
+                Sign In
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Don't have an account? <a asp-controller="Account" asp-action="Register" class="auth-link">Create one here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const passwordToggle = document.querySelector('.password-toggle');
+        
+        if (passwordToggle) {
+            passwordToggle.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                this.textContent = type === 'password' ? '👁' : '🙈';
+            });
+        }
+    });
+</script>
